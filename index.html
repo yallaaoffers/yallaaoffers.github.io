@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Yallaa Offers – Top-Rated UAE Finds & Daily Offers</title>
+  <meta name="description" content="Top-rated UAE finds and daily offers, handpicked from Noon. Add Yallaa Offers to your home screen for one-tap access.">
+  <meta name="theme-color" content="#FC8C06">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Yallaa Offers">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- WhatsApp / social link preview. Set the two URLs below with: node tools/set-site-url.mjs https://your-site/ -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yallaa Offers">
+  <meta property="og:title" content="Yallaa Offers – Top-Rated UAE Finds & Daily Offers">
+  <meta property="og:description" content="Handpicked favorites from Noon, updated daily. Tap to shop and add it to your home screen.">
+  <meta property="og:url" content="https://yallaaoffers.github.io/">
+  <meta property="og:image" content="https://yallaaoffers.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://yallaaoffers.github.io/assets/og-image.png">
+
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/install.css">
+
+  <!-- Catches the browser's install event even if it fires before main.js loads. -->
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__yallaaBIP = e;
+    });
+  </script>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <span></span>
+      <button id="lang-toggle" class="lang-toggle" type="button" data-i18n-aria="langToggleAria">العربية</button>
+    </header>
+
+    <section class="card hero" aria-labelledby="hero-title">
+      <img class="logo" src="assets/icons/icon-512.png" width="168" height="168" alt="Yallaa Offers logo" data-i18n-alt="logoAlt">
+      <p class="powered" data-i18n="powered">Powered by Noon</p>
+      <h1 id="hero-title" data-i18n="tagline">Top-Rated UAE Finds &amp; Daily Offers</h1>
+      <p class="muted" data-i18n="sub">Handpicked Express favorites, updated daily.</p>
+
+      <div id="promo" class="promo" hidden>
+        <span class="promo-label" data-i18n="promoLabel">Use code</span>
+        <button id="promo-code" class="promo-code" type="button"></button>
+        <span id="promo-text" class="promo-text"></span>
+        <span id="promo-hint" class="promo-hint" aria-live="polite"></span>
+      </div>
+
+      <a id="shop-btn" class="btn btn-primary" href="https://s.noon.com/mMO8eLsaR00" rel="noopener" data-i18n="shop">Shop Yallaa Offers</a>
+    </section>
+
+    <section id="install-card" class="card install" aria-labelledby="install-title">
+      <h2 id="install-title" data-i18n="installTitle">Keep Yallaa Offers one tap away</h2>
+      <p class="muted" data-i18n="installBody">Add it to your home screen and skip searching through old chats.</p>
+      <p id="inapp-note" class="notice" hidden data-i18n="inAppNote"></p>
+
+      <div data-panel="prompt" hidden>
+        <button id="install-btn" class="btn btn-accent" type="button">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+          <span id="install-btn-label"></span>
+        </button>
+      </div>
+
+      <div data-panel="ios" hidden>
+        <h3 data-i18n="iosTitle">Add to Home Screen in 3 taps</h3>
+        <ol id="ios-steps" class="steps"></ol>
+        <p class="muted small" data-i18n="iosNote">Can’t find it? Open this page in Safari first.</p>
+        <button id="copy-link" class="btn btn-ghost" type="button">
+          <span id="copy-link-label" data-i18n="copyLink">Copy page link</span>
+        </button>
+      </div>
+
+      <div data-panel="manual" hidden>
+        <p id="manual-text" class="notice neutral"></p>
+      </div>
+
+      <div data-panel="justInstalled" hidden>
+        <p class="notice success" data-i18n="installedNow"></p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="small muted" data-i18n="disclaimer">Yallaa Offers is an independent affiliate store and not an official Noon app. We may earn a commission on qualifying purchases at no extra cost to you.</p>
+    </footer>
+
+    <noscript>
+      <p class="notice"><a href="https://s.noon.com/mMO8eLsaR00">Shop Yallaa Offers</a></p>
+    </noscript>
+  </main>
+
+  <script type="module" src="src/js/main.js"></script>
+</body>
+</html>
